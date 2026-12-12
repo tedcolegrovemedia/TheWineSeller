@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TheWineSeller | Shop</title>
+  <!-- Adobe Fonts: add your kit link here (Benton Modern Display + Acumin Variable).
+       Example: <link rel="stylesheet" href="https://use.typekit.net/XXXXXXX.css"> -->
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body class="store">
+
+  <div class="page">
+
+    <!-- HEADER: logo + menu button -->
+    <header class="site-header">
+      <a class="logo" href="index.html">
+        <img src="images/logo.png" alt="TheWineSeller home">
+      </a>
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mega-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <!-- MEGA NAV: full-screen menu, opened by the menu button -->
+    <nav class="mega-nav" id="mega-nav" aria-label="Main" hidden>
+      <img class="mega-grapes" src="images/grapes.png" alt="">
+      <a class="mega-logo" href="index.html"><img src="images/logo-lockup.png" alt="TheWineSeller home"></a>
+      <button class="mega-close" type="button" aria-label="Close menu"></button>
+      <ul>
+        <li><a href="menu.html" aria-current="page">Shop</a></li>
+        <li><a href="booking.html">Book a Visit</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html#hours">Hours</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <main>
+
+      <section class="intro">
+        <h1>Find Your Perfect Pour</h1>
+        <p class="body-copy store-lede">Every bottle has something different to offer. Explore our collection and discover a wine for every occasion, every palate, and every reason to celebrate.</p>
+      </section>
+
+      <section class="store-section" id="wines">
+        <div class="collection-head">
+          <h2>Wine Collection</h2>
+          <a class="cart-link" href="cart.html" aria-label="Cart, 3 items">
+            <img src="images/icon-cart-glass.svg" width="74" height="74" alt="">
+            <span class="cart-count">3</span>
+          </a>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter products">
+          <button type="button" class="filter-all" data-filter="all">Filter <img src="images/filter-arrow.svg" width="18" height="14.7279" alt=""></button>
+          <button type="button" data-filter="reds">Reds</button>
+          <button type="button" data-filter="whites">Whites</button>
+          <button type="button" data-filter="specialty">Specialty</button>
+          <button type="button" data-filter="merchandise">Merchandise</button>
+        </div>
+
+        <div class="product-grid wines-grid">
+        <article class="product p-cab" data-category="reds">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/cabernet-store.png" alt="Cabernet Sauvignon bottle"></div>
+          <h3><a href="cabernet-sauvignon.html">Cabernet Sauvignon</a></h3>
+          <p class="price">$30</p>
+        </article>
+        <article class="product p-sauv offset" data-category="whites">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/sauvignon-blanc.png" alt="Sauvignon Blanc bottle"></div>
+          <h3>Sauvignon<br>Blanc</h3>
+          <p class="price">$35</p>
+        </article>
+        <article class="product p-noir" data-category="reds">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/pinot-noir.png" alt="Pinot Noir bottle"></div>
+          <h3><a href="pinot-noir.html">Pinot<br>Noir</a></h3>
+          <p class="price">$40</p>
+        </article>
+        <article class="product p-grigio offset" data-category="whites">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/pinot-grigio-store.png" alt="Pinot Grigio bottle"></div>
+          <h3>Pinot<br>Grigio</h3>
+          <p class="price">$30</p>
+        </article>
+        <article class="product p-gris" data-category="whites">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/pinot-gris.png" alt="Pinot Gris bottle"></div>
+          <h3>Pinot<br>Gris</h3>
+          <p class="price">$30</p>
+        </article>
+        <article class="product p-primi offset" data-category="reds">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/primitivo-grenache.png" alt="Primitivo Grenache bottle"></div>
+          <h3>Primitivo<br>Grenache</h3>
+          <p class="price">$35</p>
+        </article>
+        <article class="product p-gamay" data-category="specialty">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/rich-gamay.png" alt="Rich Gamay bottle"></div>
+          <h3>Rich<br>Gamay</h3>
+          <p class="price">$40</p>
+        </article>
+        <article class="product p-petit offset" data-category="reds">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/petit-sirah.png" alt="Petit Sirah bottle"></div>
+          <h3>Petit<br>Sirah</h3>
+          <p class="price">$35</p>
+        </article>
+        </div>
+      </section>
+
+      <section class="store-section merch-section" id="merch">
+        <h2>Merchandise</h2>
+        <div class="merch-copy body-copy">
+          <p>A little something for the wine lover.</p>
+          <p>Explore our collection of branded wine glasses and merchandise, perfect for enjoying your favorite pour or sharing your love of wine.</p>
+        </div>
+
+        <div class="product-grid merch-grid">
+        <article class="product m-tumbler" data-category="merchandise">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/tumbler.png" alt="Stemless wine tumbler"></div>
+          <h3>Wine Tumbler</h3>
+          <p class="price">$15</p>
+        </article>
+        <article class="product m-ornament offset" data-category="merchandise">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/ornament.png" alt="Glass ornament with the grape logo"></div>
+          <h3>Ornament</h3>
+          <p class="price">$17</p>
+        </article>
+        <article class="product m-glass" data-category="merchandise">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/wineglass.png" alt="Etched wine glass"></div>
+          <h3>Wine Glass</h3>
+          <p class="price">$20</p>
+        </article>
+        <article class="product m-tote offset" data-category="merchandise">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/tote.png" alt="Canvas tote bag"></div>
+          <h3>Tote Bag</h3>
+          <p class="price">$12</p>
+        </article>
+        <article class="product m-cap" data-category="merchandise">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/ballcap.png" alt="Ball cap"></div>
+          <h3>Ball Cap</h3>
+          <p class="price">$15</p>
+        </article>
+        <article class="product m-shirt offset" data-category="merchandise">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/shirts.png" alt="TheWineSeller T-shirts"></div>
+          <h3>WS T-Shirt</h3>
+          <p class="price">$20</p>
+        </article>
+        <article class="product m-cork" data-category="merchandise">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/cork.png" alt="Wine stopper"></div>
+          <h3>Wine Stopper</h3>
+          <p class="price">$12</p>
+        </article>
+        <article class="product m-ice offset" data-category="merchandise">
+          <div class="qty">
+            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
+            <span class="qty-count">1</span>
+            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
+          </div>
+          <div class="product-img"><img src="images/icebucket.png" alt="Ice bucket"></div>
+          <h3>Ice Bucket</h3>
+          <p class="price">$50</p>
+        </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="visit">
+        <h2>Come &amp; Visit</h2>
+        <p>There's always a reason to stop by! Whether you're searching for a new favorite or picking up a familiar classic, we'd love to see you.</p>
+        <a class="btn btn-outline" href="booking.html">Book your tasting now!</a>
+      </div>
+
+      <img class="footer-grapes" src="images/grapes.png" alt="">
+
+      <div class="contact">
+        <a class="contact-title" href="contact.html">
+          Contact
+          <img src="images/arrow.svg" width="35" height="29.4558" alt="">
+        </a>
+        <hr>
+        <p><a href="contact.html#hours">Hours</a></p>
+        <p><a href="tel:6108656685">610-865-6685</a></p>
+        <address>519 Main St.<br>Bethlehem, PA 18018</address>
+        <p>Rosé Alday<br><a href="mailto:ralday@thewineseller.com">ralday@thewineseller.com</a></p>
+      </div>
+
+      <ul class="social">
+        <li><a href="#"><img class="icon-x" src="images/icon-x.png" alt="X"></a></li>
+        <li><a href="#"><img class="icon-round" src="images/icon-instagram.png" alt="Instagram"></a></li>
+        <li><a href="#"><img class="icon-round" src="images/icon-facebook.png" alt="Facebook"></a></li>
+      </ul>
+    </footer>
+
+  </div>
+
+</body>
+</html>
