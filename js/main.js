@@ -98,7 +98,18 @@ function addToCart(data, qty) {
   saveCart(cart);
 }
 
-// the little number on the Shop's cart icon
+// The Shop's cart icon is a wine glass that fills up as the cart does.
+// The three glasses are the icon components in the Figma file:
+// empty outline, partly poured, and full.
+const GLASS_FULL_AT = 3; // items needed for a full glass
+
+function glassFor(count) {
+  if (count === 0) return "images/cart-glass-empty.svg";
+  if (count < GLASS_FULL_AT) return "images/cart-glass-half.svg";
+  return "images/cart-glass-full.svg";
+}
+
+// the glass and the little number on the Shop's cart icon
 function updateBadge() {
   const badge = document.querySelector(".cart-count");
   if (!badge) return;
@@ -106,6 +117,7 @@ function updateBadge() {
   badge.textContent = count;
   badge.hidden = count === 0;
   badge.closest(".cart-link").setAttribute("aria-label", "Cart, " + count + " items");
+  document.querySelector(".cart-glass").src = glassFor(count);
 }
 
 // "Add to Cart" buttons on the Shop cards and the product pages

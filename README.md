@@ -25,7 +25,7 @@ The MegaNav frame is the full-screen menu that opens from the menu button on eve
 
 ## Cart
 
-- Each Shop card has an **Add to Cart** button under the price (not in the Figma file; added so the Shop works). It adds the quantity picked with the − / + stepper. The cart icon's badge shows how many items are in the cart.
+- Each Shop card has an **Add to Cart** button under the price (not in the Figma file; added so the Shop works). It adds the quantity picked with the − / + stepper. The cart icon is a wine glass that fills as the cart does, using the three glass icons in the Figma file: empty outline (no items), partly poured (1–2 items), full (3 or more; change `GLASS_FULL_AT` in `main.js`). The badge shows the item count.
 - **Add to Cart** on the Cabernet Sauvignon and Pinot Noir pages adds one bottle and opens the cart.
 - The cart is saved in the browser with `localStorage`, so it stays filled as you move between pages and after a reload. The Cart page builds its list from it; changing a quantity or removing an item updates the saved cart and the totals.
 - An empty cart sends you to `cart-empty.html`. **Complete Order** empties the cart (there's no payment step).
