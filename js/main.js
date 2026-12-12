@@ -24,17 +24,20 @@ if (menuBtn && megaNav) {
 }
 
 // ---------- Quantity steppers (Shop + Cart) ----------
-document.querySelectorAll(".qty").forEach((qty) => {
+// On the Shop they pick how many to add; in the Cart they change the order.
+function setupStepper(qty, onChange) {
   const count = qty.querySelector(".qty-count");
   qty.querySelector(".qty-minus").addEventListener("click", () => {
     count.textContent = Math.max(1, Number(count.textContent) - 1);
-    updateCart();
+    if (onChange) onChange(Number(count.textContent));
   });
   qty.querySelector(".qty-plus").addEventListener("click", () => {
     count.textContent = Number(count.textContent) + 1;
-    updateCart();
+    if (onChange) onChange(Number(count.textContent));
   });
-});
+}
+
+document.querySelectorAll(".product .qty").forEach((qty) => setupStepper(qty));
 
 // ---------- Shop filters ----------
 const filterButtons = document.querySelectorAll(".filters button");
@@ -61,34 +64,132 @@ filterButtons.forEach((btn) => {
   });
 });
 
-// ---------- Cart totals + remove ----------
-function updateCart() {
-  const items = document.querySelectorAll(".cart-item");
-  if (!document.querySelector(".checkout")) return;
 
-  let count = 0;
-  let total = 0;
-  items.forEach((item) => {
-    const n = Number(item.querySelector(".qty-count").textContent);
-    count += n;
-    total += n * Number(item.dataset.price);
+// ---------- Cart ----------
+// The cart is saved in the browser (localStorage), so it stays put
+// as you move between pages. Each item: { id, name, price, img, kind, href, qty }.
+const CART_KEY = "wineseller-cart";
+
+function getCart() {
+  return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+}
+
+function saveCart(cart) {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  updateBadge();
+}
+
+function addToCart(data, qty) {
+  const cart = getCart();
+  const existing = cart.find((item) => item.id === data.id);
+  if (existing) {
+    existing.qty += qty;
+  } else {
+    cart.push({
+      id: data.id,
+      name: data.name,
+      price: Number(data.price),
+      img: data.img,
+      kind: data.kind,
+      href: data.href,
+      qty: qty,
+    });
+  }
+  saveCart(cart);
+}
+
+// the little number on the Shop's cart icon
+function updateBadge() {
+  const badge = document.querySelector(".cart-count");
+  if (!badge) return;
+  const count = getCart().reduce((sum, item) => sum + item.qty, 0);
+  badge.textContent = count;
+  badge.hidden = count === 0;
+  badge.closest(".cart-link").setAttribute("aria-label", "Cart, " + count + " items");
+}
+
+// "Add to Cart" buttons on the Shop cards and the product pages
+document.querySelectorAll(".add-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const card = btn.closest(".product");
+    const qty = card ? Number(card.querySelector(".qty-count").textContent) : 1;
+    addToCart(btn.dataset, qty);
+
+    if (btn.dataset.go) {
+      window.location.href = btn.dataset.go;
+      return;
+    }
+    // reset the stepper and say it worked
+    if (card) card.querySelector(".qty-count").textContent = 1;
+    btn.textContent = "Added!";
+    setTimeout(() => (btn.textContent = "Add to Cart"), 1500);
   });
+});
+
+updateBadge();
+
+// ----- Cart page: build the list from the saved cart -----
+const cartList = document.querySelector(".cart-items");
+
+function cartItemHTML(item) {
+  const name = item.href ? '<a href="' + item.href + '">' + item.name + "</a>" : item.name;
+  return (
+    '<li class="cart-item cart-item--' + item.kind + '" data-id="' + item.id + '">' +
+    '<div class="cart-img"><img src="' + item.img + '" alt=""></div>' +
+    "<h2>" + name + "</h2>" +
+    '<p class="cart-price">$' + item.price + "</p>" +
+    '<div class="qty">' +
+    '<button class="qty-minus" type="button" aria-label="Decrease quantity"></button>' +
+    '<span class="qty-count">' + item.qty + "</span>" +
+    '<button class="qty-plus" type="button" aria-label="Increase quantity"></button>' +
+    "</div>" +
+    '<button class="remove" type="button" aria-label="Remove ' + item.name + '"></button>' +
+    "</li>"
+  );
+}
+
+function updateTotals() {
+  const cart = getCart();
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  const total = cart.reduce((sum, item) => sum + item.qty * item.price, 0);
   document.querySelector(".item-total").textContent = count;
   document.querySelector(".subtotal").textContent = "$" + total.toFixed(2);
 }
 
-document.querySelectorAll(".remove").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    btn.closest(".cart-item").remove();
-    if (!document.querySelector(".cart-item")) {
-      window.location.href = "cart-empty.html";
-    } else {
-      updateCart();
-    }
-  });
-});
+if (cartList) {
+  const cart = getCart();
+  if (cart.length === 0) {
+    window.location.replace("cart-empty.html");
+  }
+  cartList.innerHTML = cart.map(cartItemHTML).join("");
 
-updateCart();
+  cartList.querySelectorAll(".cart-item").forEach((li) => {
+    const id = li.dataset.id;
+
+    setupStepper(li.querySelector(".qty"), (qty) => {
+      const cart = getCart();
+      cart.find((item) => item.id === id).qty = qty;
+      saveCart(cart);
+      updateTotals();
+    });
+
+    li.querySelector(".remove").addEventListener("click", () => {
+      saveCart(getCart().filter((item) => item.id !== id));
+      li.remove();
+      if (getCart().length === 0) window.location.href = "cart-empty.html";
+      else updateTotals();
+    });
+  });
+
+  updateTotals();
+
+  // Complete Order: empty the cart (there's no payment step yet)
+  document.querySelector(".checkout").addEventListener("submit", () => {
+    saveCart([]);
+    cartList.innerHTML = "";
+    updateTotals();
+  });
+}
 
 // ---------- Booking calendar: pick a day and a time ----------
 function ordinal(n) {

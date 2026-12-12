@@ -47,9 +47,9 @@
       <section class="store-section" id="wines">
         <div class="collection-head">
           <h2>Wine Collection</h2>
-          <a class="cart-link" href="cart.html" aria-label="Cart, 3 items">
+          <a class="cart-link" href="cart.html" aria-label="Cart">
             <img src="images/icon-cart-glass.svg" width="74" height="74" alt="">
-            <span class="cart-count">3</span>
+            <span class="cart-count" hidden>0</span>
           </a>
         </div>
 
@@ -71,6 +71,8 @@
           <div class="product-img"><img src="images/cabernet-store.png" alt="Cabernet Sauvignon bottle"></div>
           <h3><a href="cabernet-sauvignon.html">Cabernet Sauvignon</a></h3>
           <p class="price">$30</p>
+          <button class="add-btn" type="button" data-id="cab" data-name="Cabernet Sauvignon" data-price="30"
+            data-img="images/cabernet-store.png" data-kind="wine" data-href="cabernet-sauvignon.html">Add to Cart</button>
         </article>
         <article class="product p-sauv offset" data-category="whites">
           <div class="qty">
@@ -81,6 +83,8 @@
           <div class="product-img"><img src="images/sauvignon-blanc.png" alt="Sauvignon Blanc bottle"></div>
           <h3>Sauvignon<br>Blanc</h3>
           <p class="price">$35</p>
+          <button class="add-btn" type="button" data-id="sauv" data-name="Sauvignon Blanc" data-price="35"
+            data-img="images/sauvignon-blanc.png" data-kind="wine" data-href="">Add to Cart</button>
         </article>
         <article class="product p-noir" data-category="reds">
           <div class="qty">
@@ -91,6 +95,8 @@
           <div class="product-img"><img src="images/pinot-noir.png" alt="Pinot Noir bottle"></div>
           <h3><a href="pinot-noir.html">Pinot<br>Noir</a></h3>
           <p class="price">$40</p>
+          <button class="add-btn" type="button" data-id="noir" data-name="Pinot Noir" data-price="40"
+            data-img="images/pinot-noir.png" data-kind="wine" data-href="pinot-noir.html">Add to Cart</button>
         </article>
         <article class="product p-grigio offset" data-category="whites">
           <div class="qty">
@@ -101,6 +107,8 @@
           <div class="product-img"><img src="images/pinot-grigio-store.png" alt="Pinot Grigio bottle"></div>
           <h3>Pinot<br>Grigio</h3>
           <p class="price">$30</p>
+          <button class="add-btn" type="button" data-id="grigio" data-name="Pinot Grigio" data-price="30"
+            data-img="images/pinot-grigio-store.png" data-kind="wine" data-href="">Add to Cart</button>
         </article>
         <article class="product p-gris" data-category="whites">
           <div class="qty">
@@ -111,6 +119,8 @@
           <div class="product-img"><img src="images/pinot-gris.png" alt="Pinot Gris bottle"></div>
           <h3>Pinot<br>Gris</h3>
           <p class="price">$30</p>
+          <button class="add-btn" type="button" data-id="gris" data-name="Pinot Gris" data-price="30"
+            data-img="images/pinot-gris.png" data-kind="wine" data-href="">Add to Cart</button>
         </article>
         <article class="product p-primi offset" data-category="reds">
           <div class="qty">
@@ -121,6 +131,8 @@
           <div class="product-img"><img src="images/primitivo-grenache.png" alt="Primitivo Grenache bottle"></div>
           <h3>Primitivo<br>Grenache</h3>
           <p class="price">$35</p>
+          <button class="add-btn" type="button" data-id="primi" data-name="Primitivo Grenache" data-price="35"
+            data-img="images/primitivo-grenache.png" data-kind="wine" data-href="">Add to Cart</button>
         </article>
         <article class="product p-gamay" data-category="specialty">
           <div class="qty">
@@ -131,6 +143,8 @@
           <div class="product-img"><img src="images/rich-gamay.png" alt="Rich Gamay bottle"></div>
           <h3>Rich<br>Gamay</h3>
           <p class="price">$40</p>
+          <button class="add-btn" type="button" data-id="gamay" data-name="Rich Gamay" data-price="40"
+            data-img="images/rich-gamay.png" data-kind="wine" data-href="">Add to Cart</button>
         </article>
         <article class="product p-petit offset" data-category="reds">
           <div class="qty">
@@ -141,6 +155,8 @@
           <div class="product-img"><img src="images/petit-sirah.png" alt="Petit Sirah bottle"></div>
           <h3>Petit<br>Sirah</h3>
           <p class="price">$35</p>
+          <button class="add-btn" type="button" data-id="petit" data-name="Petit Sirah" data-price="35"
+            data-img="images/petit-sirah.png" data-kind="wine" data-href="">Add to Cart</button>
         </article>
         </div>
       </section>
@@ -162,6 +178,8 @@
           <div class="product-img"><img src="images/tumbler.png" alt="Stemless wine tumbler"></div>
           <h3>Wine Tumbler</h3>
           <p class="price">$15</p>
+          <button class="add-btn" type="button" data-id="tumbler" data-name="Wine Tumbler" data-price="15"
+            data-img="images/tumbler.png" data-kind="merch" data-href="">Add to Cart</button>
         </article>
         <article class="product m-ornament offset" data-category="merchandise">
           <div class="qty">
@@ -172,6 +190,8 @@
           <div class="product-img"><img src="images/ornament.png" alt="Glass ornament with the grape logo"></div>
           <h3>Ornament</h3>
           <p class="price">$17</p>
+          <button class="add-btn" type="button" data-id="ornament" data-name="Ornament" data-price="17"
+            data-img="images/ornament.png" data-kind="merch" data-href="">Add to Cart</button>
         </article>
         <article class="product m-glass" data-category="merchandise">
           <div class="qty">
@@ -182,6 +202,8 @@
           <div class="product-img"><img src="images/wineglass.png" alt="Etched wine glass"></div>
           <h3>Wine Glass</h3>
           <p class="price">$20</p>
+          <button class="add-btn" type="button" data-id="glass" data-name="Wine Glass" data-price="20"
+            data-img="images/wineglass.png" data-kind="merch" data-href="">Add to Cart</button>
         </article>
         <article class="product m-tote offset" data-category="merchandise">
           <div class="qty">
@@ -192,6 +214,8 @@
           <div class="product-img"><img src="images/tote.png" alt="Canvas tote bag"></div>
           <h3>Tote Bag</h3>
           <p class="price">$12</p>
+          <button class="add-btn" type="button" data-id="tote" data-name="Tote Bag" data-price="12"
+            data-img="images/tote.png" data-kind="merch" data-href="">Add to Cart</button>
         </article>
         <article class="product m-cap" data-category="merchandise">
           <div class="qty">
@@ -202,6 +226,8 @@
           <div class="product-img"><img src="images/ballcap.png" alt="Ball cap"></div>
           <h3>Ball Cap</h3>
           <p class="price">$15</p>
+          <button class="add-btn" type="button" data-id="cap" data-name="Ball Cap" data-price="15"
+            data-img="images/ballcap.png" data-kind="merch" data-href="">Add to Cart</button>
         </article>
         <article class="product m-shirt offset" data-category="merchandise">
           <div class="qty">
@@ -212,6 +238,8 @@
           <div class="product-img"><img src="images/shirts.png" alt="TheWineSeller T-shirts"></div>
           <h3>WS T-Shirt</h3>
           <p class="price">$20</p>
+          <button class="add-btn" type="button" data-id="shirt" data-name="WS T-Shirt" data-price="20"
+            data-img="images/shirts.png" data-kind="merch" data-href="">Add to Cart</button>
         </article>
         <article class="product m-cork" data-category="merchandise">
           <div class="qty">
@@ -222,6 +250,8 @@
           <div class="product-img"><img src="images/cork.png" alt="Wine stopper"></div>
           <h3>Wine Stopper</h3>
           <p class="price">$12</p>
+          <button class="add-btn" type="button" data-id="cork" data-name="Wine Stopper" data-price="12"
+            data-img="images/cork.png" data-kind="merch" data-href="">Add to Cart</button>
         </article>
         <article class="product m-ice offset" data-category="merchandise">
           <div class="qty">
@@ -232,6 +262,8 @@
           <div class="product-img"><img src="images/icebucket.png" alt="Ice bucket"></div>
           <h3>Ice Bucket</h3>
           <p class="price">$50</p>
+          <button class="add-btn" type="button" data-id="ice" data-name="Ice Bucket" data-price="50"
+            data-img="images/icebucket.png" data-kind="merch" data-href="">Add to Cart</button>
         </article>
         </div>
       </section>

@@ -922,6 +922,32 @@ h3 {
   font-size: calc(23 * var(--u));
 }
 
+/* Add to Cart under each product (not in the Figma file; added so the Shop works) */
+.add-btn {
+  position: relative;
+  z-index: 2;
+  width: calc(200 * var(--u));
+  height: calc(52 * var(--u));
+  margin-top: calc(16 * var(--u));
+  border: calc(3 * var(--u)) solid var(--maroon);
+  background: transparent;
+  font-size: calc(20 * var(--u));
+}
+
+.add-btn:hover {
+  background: var(--maroon);
+  color: var(--white);
+}
+
+/* the product pages use the big .btn style instead */
+.btn.add-btn {
+  width: calc(368 * var(--u));
+  height: calc(86 * var(--u));
+  margin-top: calc(39 * var(--u));
+  border-width: calc(3 * var(--u));
+  font-size: calc(27.777 * var(--u));
+}
+
 .merch-section > h2 {
   margin-top: calc(117 * var(--u));
   line-height: normal;
@@ -1007,7 +1033,8 @@ h3 {
 .cart-items {
   margin-top: calc(331 * var(--u));
   display: grid;
-  row-gap: calc(278 * var(--u));
+  /* room for the tall bottle photos when several wines are in the cart */
+  row-gap: calc(340 * var(--u));
 }
 
 .cart-item {
@@ -1036,7 +1063,7 @@ h3 {
   content: "";
   position: absolute;
   left: calc(-89 * var(--u));
-  top: calc(-103 * var(--u));
+  top: calc(-125 * var(--u));
   width: calc(693 * var(--u));
   height: calc(1 * var(--u));
   background: var(--maroon);
@@ -1098,9 +1125,17 @@ h3 {
 }
 
 .cart-item--merch .cart-img {
-  left: calc(-313 * var(--u));
-  top: calc(-66 * var(--u));
-  width: calc(515 * var(--u));
+  left: calc(-290 * var(--u));
+  top: calc(-72 * var(--u));
+  width: calc(330 * var(--u));
+  height: calc(300 * var(--u));
+}
+
+/* merch photos come in many shapes; fit each one inside the box */
+.cart-item--merch .cart-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .checkout {
@@ -1871,6 +1906,22 @@ h3 {
     font-size: 18px;
   }
 
+  .add-btn {
+    width: 100%;
+    height: 44px;
+    margin-top: 12px;
+    border-width: 2px;
+    font-size: 16px;
+  }
+
+  .btn.add-btn {
+    width: 100%;
+    max-width: 340px;
+    height: 60px;
+    margin-top: 20px;
+    font-size: 20px;
+  }
+
   .merch-copy {
     margin: 8px var(--gutter) 0;
   }
@@ -1944,9 +1995,10 @@ h3 {
   }
 
   .cart-item--merch .cart-img {
-    left: -40px;
-    top: 30px;
-    width: 180px;
+    left: 4px;
+    top: 20px;
+    width: 110px;
+    height: 110px;
   }
 
   .checkout {

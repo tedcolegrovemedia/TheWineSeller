@@ -46,36 +46,14 @@
 
       <div class="cart-layout">
 
-        <ul class="cart-items">
-          <li class="cart-item cart-item--wine" data-price="30">
-            <div class="cart-img"><img src="images/cabernet.png" alt=""></div>
-            <h2><a href="cabernet-sauvignon.html">Cabernet Sauvignon</a></h2>
-            <p class="cart-price">$30</p>
-            <div class="qty">
-            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
-            <span class="qty-count">1</span>
-            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
-          </div>
-            <button class="remove" type="button" aria-label="Remove Cabernet Sauvignon"></button>
-          </li>
-          <li class="cart-item cart-item--merch" data-price="15">
-            <div class="cart-img"><img src="images/tumbler.png" alt=""></div>
-            <h2>Wine<br>Tumbler</h2>
-            <p class="cart-price">$15</p>
-            <div class="qty">
-            <button class="qty-minus" type="button" aria-label="Decrease quantity"></button>
-            <span class="qty-count">1</span>
-            <button class="qty-plus" type="button" aria-label="Increase quantity"></button>
-          </div>
-            <button class="remove" type="button" aria-label="Remove Wine Tumbler"></button>
-          </li>
-        </ul>
+        <!-- filled in by js/main.js from the items added in the Shop -->
+        <ul class="cart-items"></ul>
 
         <form class="checkout" action="#">
           <h2>Check Out</h2>
           <p class="totals">
-            Items: <strong class="item-total">2</strong><br>
-            Subtotal: <strong class="subtotal">$45.00</strong>
+            Items: <strong class="item-total">0</strong><br>
+            Subtotal: <strong class="subtotal">$0.00</strong>
           </p>
           <label class="sr-only" for="discount">Discount code</label>
           <input class="field" id="discount" type="text" placeholder="Discount Code">

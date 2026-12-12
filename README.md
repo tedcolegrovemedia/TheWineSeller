@@ -21,7 +21,14 @@ The MegaNav frame is the full-screen menu that opens from the menu button on eve
 ## How it's built
 
 - `css/style.css`: one stylesheet, split into numbered sections by page. Grid for page layout, flexbox for single rows. The overlapping bottle collages use `position: absolute` inside a `position: relative` box.
-- `js/main.js`: menu open/close, quantity steppers, shop filters, cart totals and remove, booking calendar date/time picking, and a thank-you note on form submit (no server yet).
+- `js/main.js`: menu open/close, quantity steppers, shop filters, the cart, booking calendar date/time picking, and a thank-you note on form submit (no server yet).
+
+## Cart
+
+- Each Shop card has an **Add to Cart** button under the price (not in the Figma file; added so the Shop works). It adds the quantity picked with the − / + stepper. The cart icon's badge shows how many items are in the cart.
+- **Add to Cart** on the Cabernet Sauvignon and Pinot Noir pages adds one bottle and opens the cart.
+- The cart is saved in the browser with `localStorage`, so it stays filled as you move between pages and after a reload. The Cart page builds its list from it; changing a quantity or removing an item updates the saved cart and the totals.
+- An empty cart sends you to `cart-empty.html`. **Complete Order** empties the cart (there's no payment step).
 - `images/`: assets exported from the Figma file.
 
 ## Responsive
