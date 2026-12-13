@@ -1143,9 +1143,9 @@ h3 {
 
 .checkout {
   display: grid;
-  height: calc(599 * var(--u));
+  /* grows with its fields, with room under the last one */
   margin-top: calc(167 * var(--u));
-  padding: calc(45 * var(--u)) calc(21 * var(--u)) 0 calc(33 * var(--u));
+  padding: calc(45 * var(--u)) calc(21 * var(--u)) calc(33 * var(--u)) calc(33 * var(--u));
   align-content: start;
   border: calc(10 * var(--u)) solid var(--beige);
   background: var(--maroon);
