@@ -1431,8 +1431,9 @@ h3 {
   cursor: default;
 }
 
-/* the "Date Chosen" card that drops over the calendar */
+/* the "Date Chosen" card pops up beside a day (main.js sets left/top) */
 .date-chosen {
+  display: none;
   position: absolute;
   z-index: 1;
   left: calc(308 * var(--u));
@@ -1443,6 +1444,10 @@ h3 {
   background: var(--beige);
   box-shadow: calc(3 * var(--u)) calc(3 * var(--u)) calc(4 * var(--u)) rgba(0, 0, 0, 0.25);
   color: var(--maroon);
+}
+
+.date-chosen.is-open {
+  display: block;
 }
 
 .date-chosen .label {
@@ -2190,7 +2195,9 @@ h3 {
     padding: 0 2px;
   }
 
+  /* on phones the card always shows, under the calendar */
   .date-chosen {
+    display: block;
     position: static;
     width: auto;
     height: auto;

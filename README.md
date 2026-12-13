@@ -37,6 +37,12 @@ The MegaNav frame is the full-screen menu that opens from the menu button on eve
 - **900px to 1440px:** the same layout, scaled down. Every size in the stylesheet is written as `calc(N * var(--u))`, where `N` is the pixel value from Figma and `--u` shrinks with the window.
 - **Under 900px:** a one-column phone layout (section 10 of `style.css`). The bottle collages keep their desktop arrangement and scale to the screen width; the Shop grid drops to two columns.
 
+## Booking calendar
+
+- Point at a day (hover, tap, or Tab to it) and the **Date Chosen** card pops up beside it, flipping left or up near the edges of the calendar.
+- Picking a time books that day and time: the day gets the beige outline, **Your Tasting Details** updates, and the card closes. Moving the pointer away or pressing Esc also closes it.
+- On phones the card sits under the calendar and is always visible; tap a day, then a time.
+
 ## Fonts
 
 The design uses **Benton Modern Display** and **Acumin Variable** from Adobe Fonts. Add your Adobe Fonts kit `<link>` in the `<head>` of each page (there's a comment marking the spot). Until then the pages fall back to Georgia/Helvetica.

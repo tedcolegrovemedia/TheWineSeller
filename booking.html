@@ -91,9 +91,10 @@
             <button type="button" class="day other" disabled>2</button>
         </div>
 
-        <div class="date-chosen">
+        <!-- pops up beside a day when you point at it (main.js places it) -->
+        <div class="date-chosen" id="date-chosen" role="dialog" aria-label="Choose a time">
           <p class="label">Date Chosen:</p>
-          <p class="chosen-date"><span class="js-date">December 14th, 2026</span></p>
+          <p class="chosen-date js-card-date">December 14th, 2026</p>
           <p class="label">Select a Time:</p>
           <div class="times">
               <button type="button" class="time" aria-pressed="false">11:00 AM</button>

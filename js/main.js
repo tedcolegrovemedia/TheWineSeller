@@ -203,28 +203,98 @@ if (cartList) {
   });
 }
 
-// ---------- Booking calendar: pick a day and a time ----------
+// ---------- Booking calendar ----------
+// Point at a day (hover, tap, or Tab to it) and the "Date Chosen" card
+// pops up beside it. Picking a time books that day and time, fills in
+// "Your Tasting Details", and closes the card.
+// On phones the card sits under the calendar instead of popping up.
 function ordinal(n) {
   if (n >= 11 && n <= 13) return n + "th";
   return n + ({ 1: "st", 2: "nd", 3: "rd" }[n % 10] || "th");
 }
 
-const days = document.querySelectorAll(".day:not(.other)");
-days.forEach((day) => {
-  day.addEventListener("click", () => {
-    days.forEach((d) => d.setAttribute("aria-pressed", d === day));
-    const text = "December " + ordinal(Number(day.dataset.day)) + ", 2026";
-    document.querySelectorAll(".js-date").forEach((el) => (el.textContent = text));
-  });
-});
+function dateText(day) {
+  return "December " + ordinal(Number(day)) + ", 2026";
+}
 
-const times = document.querySelectorAll(".time");
-times.forEach((time) => {
-  time.addEventListener("click", () => {
-    times.forEach((t) => t.setAttribute("aria-pressed", t === time));
-    document.querySelectorAll(".js-time").forEach((el) => (el.textContent = time.textContent));
+const calendar = document.querySelector(".calendar");
+const card = document.querySelector(".date-chosen");
+
+if (calendar && card) {
+  const days = calendar.querySelectorAll(".day:not(.other)");
+  const times = card.querySelectorAll(".time");
+  const phone = window.matchMedia("(max-width: 899px)");
+  let booked = { day: "14", time: "2:00 PM" };
+  let closeTimer;
+
+  // put the card beside the day, flipping left/up near the edges
+  function placeCard(day) {
+    if (phone.matches) return;
+    const panel = calendar.getBoundingClientRect();
+    const d = day.getBoundingClientRect();
+    const overlap = d.width * 0.25;
+    let left = d.right - overlap - panel.left - calendar.clientLeft;
+    if (left + card.offsetWidth > calendar.clientWidth) {
+      left = d.left + overlap - card.offsetWidth - panel.left - calendar.clientLeft;
+    }
+    let top = d.top + d.height / 2 - panel.top - calendar.clientTop;
+    if (top + card.offsetHeight > calendar.clientHeight + d.height) {
+      top = top - card.offsetHeight;
+    }
+    card.style.left = left + "px";
+    card.style.top = top + "px";
+  }
+
+  function openCard(day) {
+    clearTimeout(closeTimer);
+    card.dataset.day = day.dataset.day;
+    card.querySelector(".js-card-date").textContent = dateText(day.dataset.day);
+    // only show a time as picked if this is the day that's booked
+    times.forEach((t) =>
+      t.setAttribute("aria-pressed", day.dataset.day === booked.day && t.textContent === booked.time)
+    );
+    card.classList.add("is-open");
+    placeCard(day);
+  }
+
+  function closeSoon() {
+    if (phone.matches) return;
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => card.classList.remove("is-open"), 200);
+  }
+
+  days.forEach((day) => {
+    day.addEventListener("mouseenter", () => openCard(day));
+    day.addEventListener("focus", () => openCard(day));
+    day.addEventListener("click", () => openCard(day));
+    day.addEventListener("mouseleave", closeSoon);
   });
-});
+
+  // keep the card open while the pointer or keyboard focus is on it
+  card.addEventListener("mouseenter", () => clearTimeout(closeTimer));
+  card.addEventListener("mouseleave", closeSoon);
+  card.addEventListener("focusin", () => clearTimeout(closeTimer));
+  calendar.addEventListener("focusout", (e) => {
+    if (!calendar.contains(e.relatedTarget)) closeSoon();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && card.classList.contains("is-open")) card.classList.remove("is-open");
+  });
+
+  // picking a time books the day shown on the card
+  times.forEach((time) => {
+    time.addEventListener("click", () => {
+      booked = { day: card.dataset.day, time: time.textContent };
+      days.forEach((d) => d.setAttribute("aria-pressed", d.dataset.day === booked.day));
+      times.forEach((t) => t.setAttribute("aria-pressed", t === time));
+      document.querySelectorAll(".js-date").forEach((el) => (el.textContent = dateText(booked.day)));
+      document.querySelectorAll(".js-time").forEach((el) => (el.textContent = booked.time));
+      if (!phone.matches) card.classList.remove("is-open");
+    });
+  });
+
+  card.dataset.day = booked.day;
+}
 
 // ---------- Forms: no server yet, so just say thanks ----------
 document.querySelectorAll("form").forEach((form) => {
