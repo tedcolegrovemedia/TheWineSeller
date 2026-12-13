@@ -48,4 +48,4 @@ The MegaNav frame is the full-screen menu that opens from the menu button on eve
 
 ## Fonts
 
-The design uses **Benton Modern Display** and **Acumin Variable** from Adobe Fonts. Add your Adobe Fonts kit `<link>` in the `<head>` of each page (there's a comment marking the spot). Until then the pages fall back to Georgia/Helvetica.
+The pages load the Adobe Fonts kit `https://use.typekit.net/per0jum.css` (Benton Modern Display: regular and bold, plus condensed, compressed and extra-compressed). The kit doesn't include **Acumin**, the sans-serif used for body text, so body text falls back to Helvetica/Arial until Acumin is added to the kit (Adobe Fonts, then Web Projects, then edit this project). The link doesn't change when fonts are added.

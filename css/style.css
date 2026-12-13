@@ -39,7 +39,7 @@
 
   /* Adobe Fonts names first, then fallbacks */
   --serif: "benton-modern-display", "Benton Modern Display", "Bodoni 72", Didot, Georgia, serif;
-  --serif-condensed: "benton-modern-display-condensed", "Benton Modern Display Condensed", var(--serif);
+  --serif-condensed: "benton-modern-display-conden", "benton-modern-display-condensed", "Benton Modern Display Condensed", var(--serif);
   --sans: "acumin-variable", "acumin-pro", "Acumin Pro", "Helvetica Neue", Arial, sans-serif;
 
   /* lace texture at 65% over white */
