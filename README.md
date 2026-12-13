@@ -48,4 +48,9 @@ The MegaNav frame is the full-screen menu that opens from the menu button on eve
 
 ## Fonts
 
-The pages load the Adobe Fonts kit `https://use.typekit.net/per0jum.css` (Benton Modern Display: regular and bold, plus condensed, compressed and extra-compressed). The kit doesn't include **Acumin**, the sans-serif used for body text, so body text falls back to Helvetica/Arial until Acumin is added to the kit (Adobe Fonts, then Web Projects, then edit this project). The link doesn't change when fonts are added.
+Every page loads the Adobe Fonts kit `https://use.typekit.net/per0jum.css`:
+
+- **Benton Modern Display** (headings): regular and bold, plus condensed, compressed and extra-compressed.
+- **Acumin Pro** (body text): regular and bold.
+
+The kit has no Ultra (900) weight, so the menu's current-page link uses the bold italic. Adding a font to the kit in Adobe Fonts doesn't change the link.
