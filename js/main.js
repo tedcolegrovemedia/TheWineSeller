@@ -206,7 +206,7 @@ if (cartList) {
 // ---------- Booking calendar ----------
 // Point at a day (hover, tap, or Tab to it) and the "Date Chosen" card
 // pops up beside it. Picking a time books that day and time, fills in
-// "Your Tasting Details", and closes the card.
+// "Your Tasting Details", closes the card, and scrolls down to the form.
 // On phones the card sits under the calendar instead of popping up.
 function ordinal(n) {
   if (n >= 11 && n <= 13) return n + "th";
@@ -290,6 +290,12 @@ if (calendar && card) {
       document.querySelectorAll(".js-date").forEach((el) => (el.textContent = dateText(booked.day)));
       document.querySelectorAll(".js-time").forEach((el) => (el.textContent = booked.time));
       if (!phone.matches) card.classList.remove("is-open");
+
+      // take them down to the form to finish booking
+      const details = document.querySelector(".details");
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      details.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      details.querySelector("input").focus({ preventScroll: true });
     });
   });
 
