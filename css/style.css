@@ -397,11 +397,14 @@ h3 {
   text-decoration: none;
 }
 
-/* current page + hover use the Ultra Italic cut */
+/* current page + hover use the Ultra Italic cut.
+   font-synthesis: none stops the browser from faking a bold when that
+   weight isn't loaded (fake bold smears letters like the "A"). */
 .mega-nav ul a:hover,
 .mega-nav ul a[aria-current] {
   font-style: italic;
   font-weight: 900;
+  font-synthesis: none;
 }
 
 /* ---------- Footer ---------- */
