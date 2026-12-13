@@ -42,6 +42,9 @@ The MegaNav frame is the full-screen menu that opens from the menu button on eve
 - Point at a day (hover, tap, or Tab to it) and the **Date Chosen** card pops up beside it, flipping left or up near the edges of the calendar.
 - Picking a time books that day and time: the day gets the beige outline, **Your Tasting Details** updates, the card closes, and the page scrolls down to the form with the cursor in **Full Name**. Moving the pointer away or pressing Esc also closes it.
 - On phones the card sits under the calendar and is always visible; tap a day, then a time.
+- The booked day shows its time along the bottom of its square.
+- **Availability** follows the store hours on the Contact page: Mondays are closed, and Sundays only offer 12, 1 and 2 PM. On top of that, `main.js` randomly marks some times as taken (crossed out, can't be picked) and some days as fully booked. The randomness is seeded by the date, so a day's openings stay the same on every reload. Tune it with `OPEN_CHANCE` and `FULL_CHANCE`.
+- The design's preselected date (Dec 14) is a Monday, so the page starts on Tuesday, Dec 15 at 2:00 PM instead.
 
 ## Fonts
 

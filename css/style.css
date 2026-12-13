@@ -1404,15 +1404,28 @@ h3 {
 }
 
 .day {
-  padding: calc(2 * var(--u)) calc(9 * var(--u)) 0;
+  padding: calc(2 * var(--u)) calc(9 * var(--u)) calc(8 * var(--u));
   border: 0;
   background: var(--rose);
   color: var(--white);
   font-weight: 600;
   font-size: calc(21.962 * var(--u));
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-start;
+  /* number in the top-right corner, note along the bottom */
+  display: grid;
+  grid-template-rows: 1fr auto;
+  text-align: right;
+}
+
+.day-note {
+  font-size: calc(17 * var(--u));
+  text-align: left;
+}
+
+/* closed (Mondays) or already booked up */
+.day.unavailable {
+  background: rgba(151, 82, 82, 0.35);
+  color: rgba(255, 255, 255, 0.6);
+  cursor: default;
 }
 
 .day:hover:not(:disabled) {
@@ -1422,7 +1435,7 @@ h3 {
 
 .day[aria-pressed="true"] {
   border: calc(4 * var(--u)) solid var(--beige);
-  padding: 0 calc(5 * var(--u));
+  padding: 0 calc(5 * var(--u)) calc(4 * var(--u));
 }
 
 .day.other {
@@ -1488,13 +1501,23 @@ h3 {
   font-size: calc(27.777 * var(--u));
 }
 
-.time:hover {
+.time:hover:not(:disabled) {
   background: var(--beige);
   outline: calc(1 * var(--u)) solid var(--maroon);
 }
 
 .time[aria-pressed="true"] {
   border: calc(3 * var(--u)) solid var(--maroon);
+}
+
+/* times that are already taken */
+.time:disabled {
+  background: transparent;
+  outline: calc(1 * var(--u)) dashed var(--rose);
+  outline-offset: calc(-1 * var(--u));
+  color: var(--rose);
+  text-decoration: line-through;
+  cursor: not-allowed;
 }
 
 .details {
@@ -2186,13 +2209,19 @@ h3 {
 
   .day {
     aspect-ratio: 1;
-    padding: 2px 4px 0;
+    padding: 2px 4px 3px;
     font-size: 13px;
+  }
+
+  .day-note {
+    font-size: 8px;
+    line-height: 1;
+    text-align: center;
   }
 
   .day[aria-pressed="true"] {
     border-width: 3px;
-    padding: 0 2px;
+    padding: 0 2px 1px;
   }
 
   /* on phones the card always shows, under the calendar */

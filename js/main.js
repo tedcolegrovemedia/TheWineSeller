@@ -220,12 +220,68 @@ function dateText(day) {
 const calendar = document.querySelector(".calendar");
 const card = document.querySelector(".date-chosen");
 
+// ----- Which times are open on each day -----
+// Store hours (from the Contact page) decide what's possible; a random
+// draw decides what's already taken. The draw is seeded by the date, so
+// a day's openings stay the same when the page reloads.
+const ALL_TIMES = ["11:00 AM", "12:00 PM", "1:00 PM", "2:00 PM", "5:00 PM", "6:00 PM"];
+const HOURS = {
+  0: ["12:00 PM", "1:00 PM", "2:00 PM"], // Sunday 12–5
+  1: [],                                 // Monday closed
+  2: ALL_TIMES, 3: ALL_TIMES, 4: ALL_TIMES, // Tue–Thu 11–7
+  5: ALL_TIMES, 6: ALL_TIMES,            // Fri 11–8, Sat 10–8
+};
+const OPEN_CHANCE = 0.6;   // chance each possible time is still free
+const FULL_CHANCE = 0.12;  // chance a whole day is already booked up
+
+// tiny seeded random number generator (mulberry32)
+function seededRandom(seed) {
+  return function () {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let r = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r;
+    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function openTimes(day) {
+  const weekday = new Date(2026, 11, Number(day)).getDay();
+  const possible = HOURS[weekday];
+  const rand = seededRandom(20261200 + Number(day));
+  if (possible.length === 0) return { closed: true, times: [] };
+  if (rand() < FULL_CHANCE) return { closed: false, times: [] };
+  return { closed: false, times: possible.filter(() => rand() < OPEN_CHANCE) };
+}
+
 if (calendar && card) {
-  const days = calendar.querySelectorAll(".day:not(.other)");
   const times = card.querySelectorAll(".time");
   const phone = window.matchMedia("(max-width: 899px)");
-  let booked = { day: "14", time: "2:00 PM" };
+  let booked = { day: "15", time: "2:00 PM" };
   let closeTimer;
+
+  // work out each day's open times; the starting booking is always open
+  const open = {};
+  calendar.querySelectorAll(".day:not(.other)").forEach((day) => {
+    const info = openTimes(day.dataset.day);
+    if (day.dataset.day === booked.day && !info.times.includes(booked.time)) {
+      info.times = ALL_TIMES.filter((t) => t === booked.time || info.times.includes(t));
+    }
+    open[day.dataset.day] = info.times;
+    if (info.times.length === 0) {
+      day.disabled = true;
+      day.classList.add("unavailable");
+      day.querySelector(".day-note").textContent = info.closed ? "Closed" : "Booked";
+    }
+  });
+  const days = calendar.querySelectorAll(".day:not(.other):not(.unavailable)");
+
+  // the booked day shows its time in the corner
+  function showBookedTime() {
+    days.forEach((d) => {
+      d.querySelector(".day-note").textContent = d.dataset.day === booked.day ? booked.time : "";
+    });
+  }
+  showBookedTime();
 
   // put the card beside the day, flipping left/up near the edges
   function placeCard(day) {
@@ -249,10 +305,12 @@ if (calendar && card) {
     clearTimeout(closeTimer);
     card.dataset.day = day.dataset.day;
     card.querySelector(".js-card-date").textContent = dateText(day.dataset.day);
-    // only show a time as picked if this is the day that's booked
-    times.forEach((t) =>
-      t.setAttribute("aria-pressed", day.dataset.day === booked.day && t.textContent === booked.time)
-    );
+    times.forEach((t) => {
+      // taken times are greyed out and can't be picked
+      t.disabled = !open[day.dataset.day].includes(t.textContent);
+      // only show a time as picked if this is the day that's booked
+      t.setAttribute("aria-pressed", day.dataset.day === booked.day && t.textContent === booked.time);
+    });
     card.classList.add("is-open");
     placeCard(day);
   }
@@ -289,6 +347,7 @@ if (calendar && card) {
       times.forEach((t) => t.setAttribute("aria-pressed", t === time));
       document.querySelectorAll(".js-date").forEach((el) => (el.textContent = dateText(booked.day)));
       document.querySelectorAll(".js-time").forEach((el) => (el.textContent = booked.time));
+      showBookedTime();
       if (!phone.matches) card.classList.remove("is-open");
 
       // take them down to the form to finish booking
@@ -299,7 +358,9 @@ if (calendar && card) {
     });
   });
 
-  card.dataset.day = booked.day;
+  // the card starts on the booked day (it's always showing on phones)
+  openCard(calendar.querySelector('.day[data-day="' + booked.day + '"]'));
+  card.classList.remove("is-open");
 }
 
 // ---------- Forms: no server yet, so just say thanks ----------
