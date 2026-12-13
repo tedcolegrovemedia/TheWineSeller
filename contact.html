@@ -62,19 +62,44 @@
       </section>
 
       <section class="panel contact-panel">
-        <form class="contact-form" action="#">
+        <!-- Sends through the class back end in form/ (contact.php + contact-private/).
+             The server accepts exactly four fields: name, email, note, website.
+             Don't add fields or put a name on the button. See STUDENT-AI-GUIDE.md. -->
+        <form id="contact-form" class="contact-form" action="form/contact.php" method="post" novalidate>
           <h2>Contact Form</h2>
-          <label class="sr-only" for="c-name">Your name</label>
-          <input class="field" id="c-name" type="text" placeholder="Your Name" autocomplete="name">
-          <label class="sr-only" for="c-email">Email</label>
-          <input class="field" id="c-email" type="email" placeholder="Email" autocomplete="email">
-          <label class="sr-only" for="c-subject">Subject</label>
-          <input class="field" id="c-subject" type="text" placeholder="Subject">
-          <label class="sr-only" for="c-message">Message</label>
-          <textarea class="field field-tall" id="c-message" placeholder="Send us a message!"></textarea>
+
+          <div class="cf-field">
+            <label class="sr-only" for="cf-name">Your name</label>
+            <input class="field" id="cf-name" name="name" type="text" placeholder="Your Name"
+                   required maxlength="100" autocomplete="name" aria-describedby="cf-name-error">
+            <p class="field-error" id="cf-name-error" hidden></p>
+          </div>
+
+          <div class="cf-field">
+            <label class="sr-only" for="cf-email">Email</label>
+            <input class="field" id="cf-email" name="email" type="email" placeholder="Email"
+                   required maxlength="254" autocomplete="email" aria-describedby="cf-email-error">
+            <p class="field-error" id="cf-email-error" hidden></p>
+          </div>
+
+          <div class="cf-field">
+            <label class="sr-only" for="cf-note">Message (optional)</label>
+            <textarea class="field field-tall" id="cf-note" name="note" placeholder="Send us a message!"
+                      maxlength="5000" aria-describedby="cf-note-error"></textarea>
+            <p class="field-error" id="cf-note-error" hidden></p>
+          </div>
+
+          <!-- Spam trap: hidden from people and screen readers. Leave it empty and keep it exactly like this. -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="cf-website">Website</label>
+            <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
           <button class="field field-white" type="submit">Send Message</button>
-          <p class="form-note" hidden>Thanks! We'll be in touch soon.</p>
+
+          <p class="form-status" role="status" aria-live="polite"></p>
         </form>
+        <script src="form/contact.js" defer></script>
         <iframe class="map" title="Map to TheWineSeller, 519 Main St., Bethlehem, PA"
           src="https://www.google.com/maps?q=519+Main+St,+Bethlehem,+PA+18018&amp;output=embed"
           loading="lazy"></iframe>

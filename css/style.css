@@ -1338,6 +1338,40 @@ h3 {
   margin-top: calc(16 * var(--u));
 }
 
+/* ----- Contact form: errors, status and the spam trap (see form/contact.js) ----- */
+
+/* Hide the spam trap off-screen. Do not use display:none on the input itself. */
+.contact-form .hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* beige reads on the maroon panel (the guide's red wouldn't) */
+.contact-form .field-error {
+  margin: calc(8 * var(--u)) 0 0;
+  color: var(--beige);
+  font-weight: 600;
+  font-size: calc(20 * var(--u));
+}
+
+.contact-form [aria-invalid="true"] {
+  outline: calc(4 * var(--u)) solid var(--beige);
+  outline-offset: calc(-4 * var(--u));
+}
+
+.contact-form .form-status {
+  min-height: 1.2em;
+  color: var(--white);
+  font-size: calc(23 * var(--u));
+}
+
+.contact-form .form-status.is-success { color: var(--white); }
+.contact-form .form-status.is-error   { color: var(--beige); }
+.contact-form button[disabled] { opacity: 0.6; cursor: progress; }
+
 .map {
   width: calc(540 * var(--u));
   height: calc(801 * var(--u));
@@ -1680,8 +1714,13 @@ h3 {
     padding-top: 16px;
   }
 
-  .form-note {
+  .form-note,
+  .contact-form .form-status {
     font-size: 18px;
+  }
+
+  .contact-form .field-error {
+    font-size: 16px;
   }
 
   .panel {

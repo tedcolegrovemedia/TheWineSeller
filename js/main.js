@@ -364,7 +364,8 @@ if (calendar && card) {
 }
 
 // ---------- Forms: no server yet, so just say thanks ----------
-document.querySelectorAll("form").forEach((form) => {
+// (the Contact form really sends; form/contact.js handles that one)
+document.querySelectorAll("form:not(#contact-form)").forEach((form) => {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const note = form.querySelector(".form-note");

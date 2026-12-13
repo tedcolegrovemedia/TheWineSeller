@@ -46,6 +46,16 @@ The MegaNav frame is the full-screen menu that opens from the menu button on eve
 - **Availability** follows the store hours on the Contact page: Mondays are closed, and Sundays only offer 12, 1 and 2 PM. On top of that, `main.js` randomly marks some times as taken (crossed out, can't be picked) and some days as fully booked. The randomness is seeded by the date, so a day's openings stay the same on every reload. Tune it with `OPEN_CHANCE` and `FULL_CHANCE`.
 - The design's preselected date (Dec 14) is a Monday, so the page starts on Tuesday, Dec 15 at 2:00 PM instead.
 
+## Contact form
+
+The form on `contact.html` sends through the ART 346 class back end, following `STUDENT-AI-GUIDE.md`:
+
+- It posts to `form/contact.php` and loads `form/contact.js` (the guide's script, unchanged).
+- It sends exactly four fields: `name`, `email`, `note` (the message) and `website` (a hidden spam trap). The design's **Subject** box was removed, because the server rejects any extra field. Don't add fields or put a `name` on the button.
+- `contact.php` and the `contact-private/` folder come from the instructor and aren't in this repo. Put them in `form/`, set your email as `to_email` in `form/contact-private/config.php`, and don't edit anything else there.
+- It only sends from the class server: upload the whole site to `https://students.moravianinteractive.com/fall2026/YOUR-USERNAME/`, including the hidden `form/contact-private/.htaccess`, and test there. GitHub Pages and Live Server can't run PHP, so the form shows an error there.
+- The Booking and Cart forms still only show a thank-you note; the class back end only handles the contact form's four fields.
+
 ## Fonts
 
 Every page loads the Adobe Fonts kit `https://use.typekit.net/per0jum.css`:
